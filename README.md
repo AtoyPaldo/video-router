@@ -2,9 +2,9 @@
 
 Mirror your Android screen to a PC browser over your phone’s Wi-Fi hotspot. The phone serves the viewer, so you can stream without internet access, an account or a desktop app.
 
-**[Download the Android APK](https://github.com/AtoyPaldo/video-router/raw/refs/heads/main/downloads/v1.0/Video-Router-1.0-Glass.apk)** · [Watch the 24-second demo](https://github.com/AtoyPaldo/video-router/raw/refs/heads/main/downloads/v1.0/Video-Router-Demo.mp4) · [User guide](docs/guide.md) · [Checksums](downloads/v1.0/SHA256SUMS.txt)
+**[Download the Android APK](https://github.com/AtoyPaldo/video-router/releases/download/v1.0/Video-Router-1.0-Glass.apk)** · [Download the 24-second demo](https://github.com/AtoyPaldo/video-router/releases/download/v1.0/Video-Router-Demo.mp4) · [User guide](docs/guide.md) · [Checksums](downloads/v1.0/SHA256SUMS.txt)
 
-Version 1.0 · Android 8+ · Created by [@AtoyPaldo](https://github.com/AtoyPaldo) · [MIT](LICENSE)
+[Version 1.0](https://github.com/AtoyPaldo/video-router/releases/tag/v1.0) · Android 8+ · Created by [@AtoyPaldo](https://github.com/AtoyPaldo) · [MIT](LICENSE)
 
 ![The Android broadcast button and desktop pairing page](docs/preview.png)
 
@@ -13,7 +13,7 @@ Version 1.0 · Android 8+ · Created by [@AtoyPaldo](https://github.com/AtoyPald
 1. Install the APK on your phone. Turn on a password-protected hotspot and connect only your PC.
 2. Open **Video Router**. Pick **Stream quality** and turn on **Device audio** if you want sound. Leave **PC touch** off for your first session.
 3. Tap **Start broadcast** and approve **Entire screen** in Android.
-4. In Chrome or Edge on the PC, open the address shown on your phone. On Windows, the optional [Open-VideoRouter.cmd](https://github.com/AtoyPaldo/video-router/raw/refs/heads/main/downloads/v1.0/Open-VideoRouter.cmd) finds the hotspot address for you. [View the launcher code](Open-VideoRouter.cmd).
+4. In Chrome or Edge on the PC, open the address shown on your phone. On Windows, the optional [Open-VideoRouter.cmd](https://github.com/AtoyPaldo/video-router/releases/download/v1.0/Open-VideoRouter.cmd) finds the hotspot address for you. [View the launcher code](Open-VideoRouter.cmd).
 5. Enter the six-digit code and select **Connect**. Select **Sound off** to unmute or **Fullscreen** to expand the picture. Tap **Stop broadcast** on the phone to end the session.
 
 > **Use a private hotspot.** The pairing code limits access, but the stream and controls travel over unencrypted HTTP and WebSocket connections. Keep other devices off the network, hide sensitive notifications and never forward port 8080.
