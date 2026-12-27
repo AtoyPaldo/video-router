@@ -1,0 +1,47 @@
+name: Publish Video Router 1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'AtoyPaldo/video-router' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the public files at this commit
+        run: |
+          set -eu
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout -q --detach "$GITHUB_SHA"
+          cd downloads/v1.0
+          sha256sum -c SHA256SUMS.txt
+      - name: Create the release only if the tag is unused
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd downloads/v1.0
+          if gh release view v1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v1.0 already exists."
+            exit 0
+          fi
+          if git ls-remote --tags --exit-code "https://github.com/$GITHUB_REPOSITORY.git" refs/tags/v1.0; then
+            echo "Tag v1.0 already exists. No changes made."
+            exit 1
+          else
+            status=$?
+            test "$status" -eq 2 || exit "$status"
+          fi
+          gh release create v1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Video Router 1.0" --notes-file README.md \
+            Video-Router-1.0-Glass.apk Open-VideoRouter.cmd Video-Router-Demo.mp4 SHA256SUMS.txt
+          tmp="$(mktemp -d)"
+          gh release download v1.0 --repo "$GITHUB_REPOSITORY" --dir "$tmp"
+          cmp "$tmp/SHA256SUMS.txt" SHA256SUMS.txt
+          (cd "$tmp" && sha256sum -c SHA256SUMS.txt)
+          gh release view v1.0 --repo "$GITHUB_REPOSITORY" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"
