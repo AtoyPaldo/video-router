@@ -1,0 +1,39 @@
+# Android Studio, Gradle and local SDK configuration
+.gradle/
+.idea/
+.kotlin/
+*.iml
+local.properties
+build/
+.externalNativeBuild/
+.cxx/
+captures/
+.navigation/
+
+# Signing credentials and local secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+key.properties
+signing.properties
+.env
+.env.*
+google-services.json
+
+# Generated packages, test output and OS files
+*.apk
+*.aab
+*.apks
+*.class
+*.hprof
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Distribute the reviewed, signed 1.0 installer alongside its checksums.
+!downloads/v1.0/Video-Router-1.0-Glass.apk

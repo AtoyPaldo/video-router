@@ -1,0 +1,5 @@
+<resources>
+    <string name="vr_app_name">Video Router</string>
+    <string name="touch_label">Video Router PC Touch</string>
+    <string name="touch_description">Sends gestures from the PC you approve while sharing your entire screen. This can operate other apps. It does not request window contents or key events. Use a private hotspot and stop sharing to end control.</string>
+</resources>

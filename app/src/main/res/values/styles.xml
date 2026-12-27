@@ -1,0 +1,16 @@
+<resources>
+    <style name="RouterTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1B1C1E</item>
+        <item name="android:colorAccent">#AFF0D7</item>
+        <item name="android:colorControlActivated">#AFF0D7</item>
+        <item name="android:statusBarColor">#1F2022</item>
+        <item name="android:navigationBarColor">#17181A</item>
+        <item name="android:alertDialogTheme">@style/RouterDialog</item>
+    </style>
+    <style name="RouterDialog" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/vr_dialog</item>
+        <item name="android:colorAccent">#AFF0D7</item>
+        <item name="android:textColorPrimary">#F5F6F8</item>
+        <item name="android:textColorSecondary">#CCD0D3</item>
+    </style>
+</resources>

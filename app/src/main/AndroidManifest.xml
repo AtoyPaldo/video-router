@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <application
+        android:icon="@mipmap/vr_titanium"
+        android:roundIcon="@mipmap/vr_titanium"
+        android:label="@string/vr_app_name" android:theme="@style/RouterTheme" android:allowBackup="false">
+        <activity android:name="com.videorouter.local.MainActivity" android:windowSoftInputMode="adjustResize" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+        <service android:name="com.videorouter.local.CaptureService" android:exported="false" android:foregroundServiceType="mediaProjection" />
+        <service android:name="com.videorouter.local.PcTouchService"
+            android:label="@string/touch_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/pc_touch"/>
+        </service>
+    </application>
+</manifest>
